@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>LinkedIn Automator Dashboard</title>
+  <link rel="stylesheet" href="dashboard.css">
+  <script src="papaparse.min.js"></script>
+</head>
+<body>
+  <div class="sidebar">
+    <h2>Automator</h2>
+    <ul>
+      <li><a href="#" id="nav-campaigns" class="active">Campaigns</a></li>
+      <li><a href="#" id="nav-contacts">Contacts</a></li>
+      <li><a href="#" id="nav-settings">Settings</a></li>
+    </ul>
+  </div>
+
+  <div class="main-content">
+    <div id="section-campaigns" class="section active">
+      <h1>Manage Campaigns</h1>
+
+      <div class="card">
+        <h3>Create New Campaign</h3>
+        <input type="text" id="campaignName" placeholder="Campaign Name" />
+
+        <label>Connection Message Template (Use {first_name})</label>
+        <textarea id="connectionMsg" rows="3" placeholder="Hi {first_name}, I'd love to connect!"></textarea>
+
+        <label>Follow-up 1 Template (After 1 Day)</label>
+        <textarea id="followup1Msg" rows="3" placeholder="Hi {first_name}, thanks for connecting!"></textarea>
+
+        <label>Follow-up 2 Template (After 2 Days)</label>
+        <textarea id="followup2Msg" rows="3" placeholder="Just following up, {first_name}."></textarea>
+
+        <label>Paste CSV Data (requires 'first_name' and 'linkedin_url' columns or similar)</label>
+        <textarea id="csvData" rows="5" placeholder="first_name,linkedin_url\nJohn,https://linkedin.com/in/john"></textarea>
+
+        <button id="createCampaignBtn" class="btn primary">Create & Start Campaign</button>
+      </div>
+
+      <h3>Active Campaigns</h3>
+      <div id="activeCampaignsList">
+        <!-- Campaign cards populated dynamically -->
+      </div>
+    </div>
+
+    <div id="section-contacts" class="section">
+      <h1>Contacts Queue</h1>
+      <table id="contactsTable">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>LinkedIn URL</th>
+            <th>Campaign</th>
+            <th>Status</th>
+            <th>Last Updated</th>
+          </tr>
+        </thead>
+        <tbody id="contactsList">
+          <!-- Populated dynamically -->
+        </tbody>
+      </table>
+    </div>
+
+    <div id="section-settings" class="section">
+      <h1>Settings</h1>
+      <div class="card">
+        <label>Daily Connection Limit (Max 30 recommended)</label>
+        <input type="number" id="dailyLimit" value="25" max="30" />
+        <p class="help-text">Limits total requests sent per day to protect your account.</p>
+        <button id="saveSettingsBtn" class="btn primary">Save Settings</button>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="dashboard.js"></script>
+</body>
+</html>
